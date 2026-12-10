@@ -11,7 +11,7 @@
 
 
 ![Maintained](https://img.shields.io/badge/Maintained-Yes-green)
-![Last Commit](https://img.shields.io/github/last-commit/rsouza01/fourier-convolution-poc.py)
+![Last Commit](https://img.shields.io/github/last-commit/rsouza01/fourier-convolution-poc)
 
 ![Made with Love](https://img.shields.io/badge/made%20with-%E2%9D%A4-red)![Powered by Coffee](https://img.shields.io/badge/powered%20by-coffee-brown)
 

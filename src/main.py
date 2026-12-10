@@ -1,32 +1,31 @@
-import argparse
+import math
 import sys
 
 import convolution as conv
 
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the application.")
-    parser.add_argument(
-        "--name",
-        type=str,
-        default="world",
-        help="Optional name argument",
-    )
-    return parser.parse_args(argv)
-
-def f1(x: float) -> float:
-    return 1.0 if 0.0 <= x <= 1.0 else 0.0
+T_MIN=-1
+T_MAX=5
+T_DELTA=0.005
 
 
-def f2(x: float) -> float:
-    return 1.0 if 0.5 <= x <= 1.5 else 0.0
+def f(t: float) -> float:
+    return 1.0 if 0.0 <= t <= 1.0 else 0.0
 
+def g(t: float) -> float:
+    return math.exp(-t) if t >= 0 else 0.0
+
+def reference_function(t: float) -> float:
+    return 1 - math.exp(-t) if 0 <= t <= 1 else ((math.exp(1) - 1) * math.exp(-t) if t > 1 else 0.0)
+
+################################################################
 
 def main() -> int:
-    xs, y_prod = conv.multiply(f1, f2, x_min=-0.5, x_max=2.0, interval=0.05)
-    y1 = [f1(x) for x in xs]
-    y2 = [f2(x) for x in xs]
+    ts, y_convoluted = conv.convolute(f, g, t_min=T_MIN, t_max=T_MAX, interval=T_DELTA)
+    y1 = [f(t) for t in ts]
+    y2 = [g(t) for t in ts]
+    ref_fn = [reference_function(t) for t in ts]
 
-    conv.plot_functions(xs, y1, y2, y_prod)
+    conv.plot_functions(ts, y1, y2, ref_fn, y_convoluted)
     return 0
 
 if __name__ == "__main__":
