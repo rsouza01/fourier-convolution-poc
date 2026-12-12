@@ -2,6 +2,8 @@ from collections.abc import Callable
 import math
 import matplotlib.pyplot as plt
 
+N_MARKERS = 50
+
 def convolute(
     function_f: Callable[[float], float],
     function_g: Callable[[float], float],
@@ -49,12 +51,15 @@ def plot_functions(
     y_prod: list[float],
 ) -> None:
     fig, axs = plt.subplots(
-        3,
+        4,
         sharex=True,
-        sharey=True,
+        sharey=False,
         gridspec_kw={"hspace": 0},
+        layout="constrained"        
     )
     fig.suptitle("Convolution PoC")
+    
+    step = max(1, len(xs) // N_MARKERS)
 
     axs[0].plot(xs, y1)
     axs[0].set_ylabel("f(t)")
@@ -62,14 +67,22 @@ def plot_functions(
     axs[1].plot(xs, y2)
     axs[1].set_ylabel("g(t)")
 
-    axs[2].plot(xs, y_prod, "r+")
+    axs[2].plot(xs[::step], y_prod[::step], "r+")
     axs[2].plot(xs, reference_function, "g")
     axs[2].set_ylabel("(f * g)(t)")
     axs[2].set_xlabel("t")
 
+    residual = [calc - ref for calc, ref in zip(y_prod, reference_function)]
+
+    axs[3].plot(xs, residual, "b-")
+    axs[3].axhline(0, color="k", linestyle="--", linewidth=0.8)
+    axs[3].set_ylabel("Residual")
+    axs[3].set_xlabel("t")
+    axs[3].set_ylim(-0.005, 0.005)
+
     for ax in axs:
         ax.label_outer()
 
-    axs[0].set_ylim(-0.2, 1.2)
+    axs[0].set_ylim(-0.5, 1.2)
     fig.savefig("plot.png", dpi=150, bbox_inches="tight")
     plt.close(fig)    

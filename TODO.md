@@ -1,8 +1,8 @@
 # To do
 
 ## Make what exists readable
-- [ ] The numerical result and the analytic curve are both visible in the plot (neither hides the other).
-- [ ] The difference between them is shown on its own, with its maximum value reported.
+- [X] The numerical result and the analytic curve are both visible in the plot (neither hides the other).
+- [X] The difference between them is shown on its own, with its maximum value reported.
 - [ ] Show that the error shrinks when the step Δ shrinks, with a few Δ values and the resulting errors side by side.
 
 ## See the mechanism (the main goal)

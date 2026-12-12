@@ -5,7 +5,7 @@ import convolution as conv
 
 T_MIN=-1
 T_MAX=5
-T_DELTA=0.005
+T_DELTA=0.001
 
 
 def f(t: float) -> float:
